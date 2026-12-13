@@ -70,7 +70,7 @@ use std::io::{self, BufWriter, Write};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use ratatui::backend::{Backend, ClearType, WindowSize};
+use ratatui::backend::{Backend, ClearType, ScrollByRegion, WindowSize};
 use ratatui::buffer::{Cell, CellWidth};
 use ratatui::layout::{Position, Size};
 use ratatui::style::{Color, Modifier};
@@ -628,7 +628,9 @@ impl<I: Input + Copy, O: Output> Backend for UncursesBackend<I, O> {
     fn append_lines(&mut self, n: u16) -> io::Result<()> {
         self.write_frame(|frame| frame.resize(usize::from(n), b'\n'))
     }
+}
 
+impl<I: Input + Copy, O: Output> ScrollByRegion for UncursesBackend<I, O> {
     fn scroll_region_up(&mut self, region: std::ops::Range<u16>, amount: u16) -> io::Result<()> {
         if region.is_empty() || amount == 0 {
             return Ok(());
@@ -731,7 +733,9 @@ impl<I: Input + Copy, O: Output> Backend for &mut UncursesBackend<I, O> {
     fn flush(&mut self) -> io::Result<()> {
         Backend::flush(*self)
     }
+}
 
+impl<I: Input + Copy, O: Output> ScrollByRegion for &mut UncursesBackend<I, O> {
     fn scroll_region_up(&mut self, region: std::ops::Range<u16>, amount: u16) -> io::Result<()> {
         (**self).scroll_region_up(region, amount)
     }
