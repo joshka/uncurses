@@ -33,7 +33,7 @@ use tokio_stream::StreamExt;
 use uncurses::buffer::{Bounded, SurfaceMut};
 use uncurses::color::Color;
 use uncurses::event::{Event, Key};
-use uncurses::probe::Probe;
+use uncurses::probe::{Probe, Terminator};
 use uncurses::program::Program;
 use uncurses::screen::Screen;
 use uncurses::style::Style;
@@ -92,7 +92,7 @@ async fn run(program: &mut Program<Stdin, Stdout>) -> std::io::Result<()> {
     // The terminal name query needs no cursor report.
     let mut probe = Probe::new(program.env());
     probe.terminal_name = true;
-    let mut caps = probe.query_capabilities(program.screen_mut(), true)?;
+    let mut caps = probe.query_capabilities(program.screen_mut(), Terminator::PrimaryDa)?;
     program.screen_mut().flush()?;
     let mut batch_complete = false;
     let mut terminal = String::from("(asking)");

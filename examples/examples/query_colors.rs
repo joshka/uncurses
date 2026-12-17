@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 
 use uncurses::color::Profile;
 use uncurses::event::Event;
-use uncurses::probe::{Capabilities, Probe};
+use uncurses::probe::{Capabilities, Probe, Terminator};
 use uncurses::program::{Program, ProgramOptions};
 use uncurses::terminal::{Stdin, Stdout, Terminal};
 
@@ -50,7 +50,7 @@ fn query_colors(program: &mut Program<Stdin, Stdout>) -> io::Result<Capabilities
     probe.foreground_color = true;
     probe.background_color = true;
     probe.cursor_color = true;
-    let mut caps = probe.query_capabilities(program.screen_mut(), true)?;
+    let mut caps = probe.query_capabilities(program.screen_mut(), Terminator::PrimaryDa)?;
     program.screen_mut().flush()?;
     let deadline = Instant::now() + Duration::from_millis(300);
     while let Some(remaining) = deadline.checked_duration_since(Instant::now()) {

@@ -12,7 +12,7 @@ use uncurses::ansi::program_status::{
     ProgramStatus, ProgramStatusKind, ProgramStatusState, write_program_status,
 };
 use uncurses::event::{Event, ProgramStatusCapabilities};
-use uncurses::probe::Probe;
+use uncurses::probe::{Probe, Terminator};
 use uncurses::program::Program;
 
 fn main() -> io::Result<()> {
@@ -73,7 +73,7 @@ fn query_support() -> io::Result<Option<ProgramStatusCapabilities>> {
         program.init()?;
         let mut probe = Probe::new(program.env());
         probe.program_status = true;
-        let mut caps = probe.query_capabilities(program.screen_mut(), true)?;
+        let mut caps = probe.query_capabilities(program.screen_mut(), Terminator::PrimaryDa)?;
         program.screen_mut().flush()?;
 
         let deadline = Instant::now() + Duration::from_millis(300);
